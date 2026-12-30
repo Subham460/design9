@@ -18,6 +18,7 @@ import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import http from 'node:http';
+import https from 'node:https';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import en from '../src/i18n/en.mjs';
@@ -65,7 +66,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function probe(url) {
   return new Promise((resolveProbe) => {
-    const req = http.get(url, (res) => {
+    const mod = url.startsWith('https:') ? https : http;
+    const req = mod.get(url, (res) => {
       res.resume();
       resolveProbe(res.statusCode === 200);
     });

@@ -115,8 +115,19 @@ Test viewports used in v1: `1440×900`, `1280×900`, `1024×768`, `820×900`, `7
 
 | Field | Value |
 |-------|-------|
-| Release / commit | |
-| Tested URL | |
-| Tester / date | |
+| Release / commit | `0697c01` (branch `main`, mirrored to `gh-pages`) |
+| Tested URL | https://subham460.github.io/design9/ (canonical record https://subham460.github.io/design9/pharmacy/) |
+| Tester / date | Automated QA (Playwright + axe-core) and asset verification · 30 Dec 2026 |
+
+### Automated evidence (production)
+
+- `node scripts/qa.mjs --url https://subham460.github.io/design9` → 2,812 checks, 0 failures, 0 warnings. Covers A (no third-party requests, root → record), B (all four licence rows + identity card above the fold at 1440×900 and 390×844, EN + HI), C (2 pharmacist cards, photos, registration numbers, consent dates), D (dates, 28 rows = 20/6/2 text statuses, indicative notice + phone, search/filters/counts/empty/reset, demo label, static rows without JS), E (exact five column labels + PTR/PTC definitions, 20 rows, INR formatting, DOM labels, caption/`th scope`, fictional notice), F (poster sheet, QR URL text, licence/address/phone on poster), G (corrections phone `tel:` link, hours, placeholder label), H (demo badge/footer, disclaimers), I (Hindi P0 strings in both languages, lang attrs, language switch keeps page + anchor, no overflow 320–1440), J (no overflow at 10 widths × 6 pages, no console/page/request errors, 245 internal links/anchors, one h1, landmarks, menu, reduced motion, axe clean at 1440 & 390).
+- `python3 scripts/verify-assets.py` → 102 checks, 0 failures (QR decode PNG/SVG/previews/PDFs/screen renders, PDF 1-page A4, phone colour on dark block, fonts embedded, order print proofs 3 A4 pages each with chrome hidden).
+- Production asset check → live QR, previews and both PDFs byte-identical to committed copies and decode to `https://subham460.github.io/design9/pharmacy/`.
+- Manual: record pages and order transcripts inspected visually at 1440 and 390; both poster PDFs rendered at 150 dpi and inspected (EN + HI); root `/` opened in a fresh browser context with no session and lands on `/pharmacy/`.
+
+### Release gate
+
+All automated boxes are ticked by the runs above; manual visual review of the live pages and printed PDFs was completed on 30 Dec 2026.
 | QR decoded string | |
 | Known deviations (with reason) | |

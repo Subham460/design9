@@ -154,7 +154,9 @@ The site has no build step at deploy time: generated HTML, CSS, JS, fonts, image
 
 - `node scripts/qa.mjs` — 2,800 checks, 0 failures, 0 warnings (width sweep 6 pages × 10 widths 320–1440; root redirect; above-the-fold licence card at 1440×900 and 390×844 in both languages; mobile menu; stock/price search, chips 20/6/2, empty states, reset; language switch preserves page + anchor on all six crossings; canonical/hreflang/og; print buttons; reduced motion; no-JS tables; 221 internal link/anchor/asset references; axe-core clean at 1440 and 390 on every page).
 - `python3 scripts/verify-assets.py` — 102 checks, 0 failures: PNG/SVG QR, both previews, both PDFs and both /poster/ screen renders decode to `https://subham460.github.io/design9/pharmacy/`; each PDF is 1 page, A4 portrait, text inside page bounds, phone light on dark, fonts embedded; order print proofs are 3 A4 pages each with chrome hidden and header/footer present.
-- `node scripts/qa.mjs --url https://subham460.github.io/design9` — production run after the GitHub Pages build reports `built` (see `docs/acceptance-checklist.md` for sign-off).
+- `node scripts/qa.mjs --url https://subham460.github.io/design9` — **2,812 checks, 0 failures, 0 warnings** against the live GitHub Pages deployment (245 internal references; axe clean at 1440 and 390 on all six pages); Pages source `gh-pages /`, build status `built`.
+- **Production assets:** the live `qr-pharmacy.svg/.png`, both poster previews, both prebuilt PDFs and both `/poster/` pages decode to `https://subham460.github.io/design9/pharmacy/`; live files are byte-identical to the committed copies in `assets/`. All page, asset, font, PDF and QR URLs return 200; an unknown path returns 404.
+- Sign-off and the remaining manual checks (private-window view, visual PDF inspection) are recorded in [`docs/acceptance-checklist.md`](docs/acceptance-checklist.md).
 
 ## Credits and licences
 
