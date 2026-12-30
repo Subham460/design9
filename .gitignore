@@ -1,0 +1,10 @@
+# Environment / dataset artefacts that are not part of the website
+SRCMTF1_*
+.config/
+sample_data/
+
+# Dependencies and local QA output
+node_modules/
+/tmp/
+*.log
+.DS_Store

@@ -1,0 +1,356 @@
+/* ==========================================================================
+   A4 counter poster (English + Hindi) — print-first
+   ========================================================================== */
+html { scroll-behavior: auto; }
+body.poster-body {
+  margin: 0;
+  background: #dcd7cb;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* ----------------------------------------------------------------- toolbar */
+.poster-toolbar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding-block: 14px 12px;
+}
+.poster-toolbar-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 18px; }
+.poster-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--ink);
+  min-height: 40px;
+}
+.poster-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.poster-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lang-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-badge);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lang-link:hover { border-color: var(--ink); }
+.poster-toolbar-hint { margin-top: 8px; font-size: 12px; line-height: 1.5; letter-spacing: 0.03em; color: var(--slate); }
+
+/* ------------------------------------------------------------------- stage */
+.poster-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 30px 16px 44px;
+  overflow-x: auto;
+}
+.poster-wrap { width: 210mm; max-width: 100%; margin-inline: auto; }
+html.js .poster-wrap { position: relative; width: min(210mm, 100%); aspect-ratio: 210 / 297; overflow: hidden; }
+html.js .poster-wrap .poster { position: absolute; top: 0; left: 0; transform-origin: top left; }
+.poster-print-hint { font-size: 11.5px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-align: center; }
+
+/* ------------------------------------------------------------------ poster */
+.poster {
+  width: 210mm;
+  height: 297mm;
+  padding: 11mm 12mm 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(17, 17, 24, 0.12), 0 28px 56px -28px rgba(17, 17, 24, 0.45);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-kerning: normal;
+}
+
+.p-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8mm; }
+.p-kicker {
+  font-size: 7.6pt;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--slate);
+}
+.p-name {
+  margin-top: 1.6mm;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 25pt;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.p-loc { margin-top: 1.6mm; font-size: 8.6pt; line-height: 1.4; letter-spacing: 0.02em; color: var(--slate); }
+.p-stamp {
+  flex: none;
+  width: 21mm;
+  height: 21mm;
+  margin-top: 1mm;
+  margin-right: 1mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6mm;
+  border: 0.4mm solid var(--ink);
+  border-radius: 50%;
+  transform: rotate(8deg);
+  font-size: 6pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.p-headline {
+  margin-top: 8mm;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 59pt;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.p-headline-a, .p-headline-b { display: block; }
+.p-headline-b { margin-top: 0.03em; }
+.p-mark {
+  display: inline-block;
+  padding: 0.005em 0.1em 0.07em;
+  margin-left: -0.04em;
+  border-radius: 2.2mm;
+  background: var(--yellow);
+  color: var(--ink);
+  line-height: 0.95;
+  white-space: nowrap;
+}
+.poster[lang="hi"] .p-name { font-family: var(--font-serif); font-weight: 600; }
+.poster[lang="hi"] .p-headline {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 45pt;
+  line-height: 1.3;
+  letter-spacing: 0;
+  margin-top: 7mm;
+}
+.poster[lang="hi"] .p-headline-b { margin-top: 0; }
+.poster[lang="hi"] .p-mark { line-height: 1.3; padding: 0 0.12em 0.02em; border-radius: 2.4mm; }
+
+.p-sub {
+  margin-top: 4mm;
+  max-width: 158mm;
+  font-size: 11.6pt;
+  line-height: 1.45;
+  letter-spacing: 0.005em;
+  color: var(--ink-soft);
+}
+.poster[lang="hi"] .p-sub { line-height: 1.7; font-size: 10.8pt; }
+
+.p-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 7mm;
+  margin-top: 7.5mm;
+  align-items: start;
+}
+.p-h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 18.5pt;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  padding-bottom: 2.2mm;
+  border-bottom: 0.35mm solid var(--ink);
+}
+.poster[lang="hi"] .p-h2 { font-weight: 600; line-height: 1.4; font-size: 16.5pt; }
+.p-list { list-style: none; counter-reset: pl; margin-top: 3.2mm; display: flex; flex-direction: column; gap: 2.6mm; }
+.p-list li {
+  position: relative;
+  counter-increment: pl;
+  padding-left: 9.4mm;
+  min-height: 5.6mm;
+  font-size: 9.7pt;
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+  color: var(--ink-soft);
+}
+.p-list li::before {
+  content: counter(pl, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.1mm;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 12pt;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.poster[lang="hi"] .p-list li { line-height: 1.62; font-size: 9.4pt; }
+
+.p-phone {
+  margin-top: 6mm;
+  padding: 4mm 4.6mm 4.2mm;
+  border-radius: 3mm;
+  background: var(--ink);
+  color: var(--paper);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.p-label {
+  font-size: 6.9pt;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--slate);
+}
+.p-phone .p-label { color: #bdb9b0; }
+.p-phone-num {
+  margin-top: 1.4mm;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 27pt;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  white-space: nowrap;
+}
+.p-phone-num a { color: inherit; text-decoration: none; }
+.p-hours { margin-top: 1.8mm; font-size: 8.4pt; line-height: 1.4; letter-spacing: 0.015em; color: #d6d2c9; }
+.p-hours span { font-weight: 600; color: var(--white); }
+.p-indicative {
+  margin-top: 3.6mm;
+  padding-left: 3.6mm;
+  border-left: 0.7mm solid var(--ink);
+  font-size: 8.9pt;
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+}
+.poster[lang="hi"] .p-indicative { line-height: 1.62; font-size: 8.5pt; }
+
+.p-right { min-width: 0; }
+.p-qr-card {
+  padding: 4.6mm 4mm 4.4mm;
+  background: var(--white);
+  border: 0.35mm solid var(--ink);
+  border-radius: 3mm;
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.p-qr { display: block; width: 43mm; height: 43mm; margin: 0 auto; }
+.p-scan-title { margin-top: 3mm; font-size: 11pt; font-weight: 600; letter-spacing: 0.005em; line-height: 1.3; }
+.p-scan-sub { margin-top: 1.2mm; font-size: 8.2pt; line-height: 1.4; color: var(--slate); }
+.poster[lang="hi"] .p-scan-sub { line-height: 1.55; }
+.p-url { margin-top: 4.6mm; }
+.p-url-lines {
+  margin-top: 1.8mm;
+  font-weight: 700;
+  font-size: 15pt;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.p-url-lines span { display: block; }
+
+.p-lic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7mm;
+  margin-top: 6.5mm;
+  padding-top: 3.6mm;
+  border-top: 0.35mm solid var(--ink);
+}
+.p-lic-list { list-style: none; margin-top: 1.8mm; display: flex; flex-direction: column; gap: 1mm; }
+.p-lic-list li { font-size: 8.6pt; line-height: 1.4; letter-spacing: 0.01em; color: var(--ink-soft); }
+.p-lic-list li span { display: inline-block; min-width: 15mm; font-size: 7.2pt; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--slate); }
+.p-lic-list li strong { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.p-address { margin-top: 1.8mm; font-size: 8.9pt; line-height: 1.5; letter-spacing: 0.005em; color: var(--ink-soft); }
+
+.p-end {
+  margin: auto -12mm 0;
+  padding: 5.2mm 12mm 5.6mm;
+  background: var(--ink);
+  color: #cfcbc2;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.p-end-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6mm; }
+.p-end-name {
+  position: relative;
+  padding-left: 4.2mm;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 15.5pt;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--white);
+}
+.p-end-name::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.28em;
+  width: 2.2mm; height: 2.2mm;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+.p-end-ver { font-size: 6.8pt; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; line-height: 1.4; color: #a9a59c; white-space: nowrap; }
+.p-legal { margin-top: 2mm; font-size: 7.8pt; line-height: 1.45; letter-spacing: 0.015em; color: #c9c5bc; }
+
+/* ------------------------------------------------------------------ print */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body.poster-body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+  .no-print, .poster-toolbar, .poster-print-hint, .skip-link { display: none !important; }
+  /* site.css forces links to #000 for the order transcript; the poster sits on a
+     dark phone block, so links keep the colour of their surrounding text. */
+  .poster a { color: inherit !important; text-decoration: none !important; }
+  .poster-stage { display: block !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
+  html.js .poster-wrap, .poster-wrap { position: static !important; width: 210mm !important; height: 297mm !important; aspect-ratio: auto !important; overflow: visible !important; margin: 0 !important; }
+  html.js .poster-wrap .poster, .poster {
+    position: static !important;
+    transform: none !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  .poster-toolbar { padding-block: 10px 10px; }
+  .poster-toolbar-inner { gap: 8px; }
+  .poster-tool-hide-sm { display: none; }
+  .poster-tools { gap: 6px; }
+  .poster-tools .btn-sm { padding: 8px 12px; font-size: 12.5px; }
+  .poster-stage { padding: 18px 12px 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster, .poster * { transition: none !important; animation: none !important; }
+}
