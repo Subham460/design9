@@ -115,7 +115,7 @@ Test viewports used in v1: `1440×900`, `1280×900`, `1024×768`, `820×900`, `7
 
 | Field | Value |
 |-------|-------|
-| Release / commit | `0697c01` (branch `main`, mirrored to `gh-pages`) |
+| Release / commit | Site code `0697c01`; docs + QA evidence `45586fa` (branch `main`, mirrored to `gh-pages`) |
 | Tested URL | https://subham460.github.io/design9/ (canonical record https://subham460.github.io/design9/pharmacy/) |
 | Tester / date | Automated QA (Playwright + axe-core) and asset verification · 30 Dec 2026 |
 
